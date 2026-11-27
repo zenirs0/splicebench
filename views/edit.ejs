@@ -1,0 +1,9 @@
+<section class="reading"><a class="inline" href="/admin">Back to admin</a><h1><%= title %></h1>
+<form class="stack panel" method="post" action="/admin/<%= collection %>/<%= creating?'new':entry.slug %>">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<% if(creating){ %><label for="slug">URL slug</label><input id="slug" name="slug" value="<%= entry.slug %>" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80" required><% } %>
+<label for="title">Title</label><input id="title" name="title" value="<%= entry.title %>" maxlength="100" required>
+<label for="category">Category</label><select id="category" name="category"><% categories.forEach(c=>{ %><option <%= c===entry.category?'selected':'' %>><%= c %></option><% }); %></select>
+<label for="summary">Summary</label><textarea id="summary" name="summary" rows="3" maxlength="280" required><%= entry.summary %></textarea>
+<label for="body">Markdown content</label><textarea id="body" name="body" rows="16" maxlength="12000" required><%= entry.body %></textarea>
+<button class="button primary">Save entry</button></form></section>

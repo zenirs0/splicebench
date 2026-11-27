@@ -1,0 +1,14 @@
+<section class="narrow"><h1><%= step>questions.length?'Your studio profile':'Set up your studio' %></h1>
+<% if (step<=questions.length) { const question=questions[step-1]; %>
+  <p>Step <%= step %> of <%= questions.length %></p><progress class="progress" value="<%= step-1 %>" max="<%= questions.length %>" aria-label="Onboarding progress"></progress>
+  <form class="panel stack" method="post" action="/onboarding">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="step" value="<%= step %>">
+    <fieldset><legend><%= question.label %></legend>
+    <% question.values.forEach(value=>{ %><label class="choice"><input required type="radio" name="answer" value="<%= value %>"> <%= value %></label><% }); %>
+    </fieldset><button class="button primary"><%= step===questions.length?'Save profile':'Continue' %></button>
+  </form>
+<% } else { %>
+  <dl class="panel facts"><% questions.forEach(q=>{ %><dt><%= q.label %></dt><dd><%= profile[q.key] %></dd><% }); %></dl>
+  <div class="actions"><a class="button primary" href="/academy">Open academy</a><a class="button" href="/prompts">Browse prompts</a></div>
+<% } %>
+</section>

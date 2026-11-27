@@ -1,0 +1,2 @@
+<section class="section"><h1>Setup academy</h1><p class="lede">Choose a skill to download, inspect, and try with your assistant.</p>
+<div class="cards"><% entries.forEach(entry=>{ %><article class="card"><p class="label"><%= entry.category %></p><h3><a href="/academy/<%= entry.slug %>"><%= entry.title %></a></h3><p><%= entry.summary %></p></article><% }); %></div></section>

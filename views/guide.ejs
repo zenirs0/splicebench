@@ -1,0 +1,9 @@
+<section class="reading"><a class="inline" href="/academy">All guides</a><h1><%= title %></h1><p><%= completed %> of <%= guide.length %> steps complete</p>
+<progress class="progress" max="<%= guide.length %>" value="<%= completed %>" aria-label="Setup progress"></progress>
+<p><a class="button" href="/skills/<%= entry.slug %>/download">Download skill ZIP</a></p>
+<% if(!user){ %><p><a class="inline" href="/login">Sign in</a> to save completed steps.</p><% } %>
+<ol class="guide"><% guide.forEach((item,index)=>{ %>
+<li class="panel"><h2><%= index+1 %>. <%= item.title %></h2><p><%= item.description %></p>
+<% if(index<completed){ %><p class="label">Completed</p><% } else if(user && index===completed){ %>
+<form method="post" action="/academy/<%= entry.slug %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="step" value="<%= index+1 %>"><button class="button primary">Mark step complete</button></form>
+<% } %></li><% }); %></ol></section>

@@ -1,0 +1,12 @@
+<article class="reading">
+<a class="inline" href="/<%= collection %>">All <%= collection %></a>
+<p class="label"><%= entry.category %></p>
+<h1><%= entry.title %></h1><p class="lede"><%= entry.summary %></p>
+<div class="actions">
+<% if(collection==='prompts'){ %><button class="button primary" type="button" id="copy" hidden>Copy prompt</button><span id="copy-status" role="status"></span><% } else { %>
+<a class="button primary" href="/skills/<%= entry.slug %>/download">Download ZIP</a><a class="button" href="/academy/<%= entry.slug %>">Installation guide</a>
+<% } %>
+</div>
+<div class="markdown panel"><%- html %></div>
+<% if(collection==='prompts'){ %><details><summary>View raw Markdown</summary><pre id="raw"><%= entry.body %></pre></details><% } %>
+</article>

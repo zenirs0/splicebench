@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Original production prompts and reusable workflow skills for AI video.">
+  <title><%= title %> · Splicebench</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/client.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="shell bar">
+      <a href="/" class="brand"><span aria-hidden="true" class="mark">//</span> Splicebench</a>
+      <nav aria-label="Main navigation">
+        <a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/academy">Academy</a>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <a href="/onboarding">Profile</a>
+          <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+          <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="nav-btn">Sign out</button></form>
+        <% } else { %><a href="/login">Sign in</a><% } %>
+        <button class="theme" type="button" id="theme" aria-label="Use dark theme" aria-pressed="false">◐</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell main" id="main" tabindex="-1">
+    <% if (error) { %><p class="notice" role="alert"><%= error %></p><% } %>
+    <%- include(page) %>
+  </main>
+  <footer class="shell bottom"><strong>Splicebench</strong><span>Open-source tools for making AI video.</span></footer>
+</body>
+</html>

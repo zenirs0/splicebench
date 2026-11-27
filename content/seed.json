@@ -1,0 +1,90 @@
+{
+  "prompts": [
+    {
+      "slug": "frame-for-a-reveal",
+      "title": "Frame for a Reveal",
+      "category": "Direction",
+      "summary": "Design an opening shot whose meaning changes when the frame widens.",
+      "body": "## Brief\n\nI have a scene in [LOCATION] and want the audience to first believe [ASSUMPTION], then discover [TRUTH]. Plan one 8-second shot for [ASPECT RATIO].\n\n## Deliverables\n\n- 0–2s: specify the first readable object and the boundaries of the frame.\n- 2–5s: choose one camera move and explain what remains hidden.\n- 5–8s: show the reveal and name the element that holds attention.\n- Include one continuity check and one version that works with a locked camera.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "match-cut-by-shape",
+      "title": "Match Cut by Shape",
+      "category": "Editing",
+      "summary": "Bridge two unrelated scenes with the same visual contour.",
+      "body": "## Brief\n\nFind a match cut from [SHOT A] to [SHOT B] for a [DELIVERY FORMAT] edit. Use fixtures and objects that could be filmed or generated consistently.\n\n## Deliverables\n\n- Name the contour that both images share.\n- Specify its screen position as percentages.\n- Describe the final five frames of A and the first five of B.\n- Give a fallback cut that preserves rhythm if the shapes drift.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "one-prop-three-beats",
+      "title": "One Prop, Three Beats",
+      "category": "Story",
+      "summary": "Build a short arc around a prop that changes hands or meaning.",
+      "body": "## Brief\n\nWrite a 20-second silent micro-story featuring [PROP] and [CHARACTER]. The story should be legible without subtitles.\n\n## Deliverables\n\n- Create an opening use, a reversal, and a final use.\n- For each beat name one visible action and one interpretive risk.\n- Keep the wardrobe, background, and prop design consistent.\n- End with a single still frame that explains the outcome.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "scene-budget",
+      "title": "Scene Budget",
+      "category": "Production",
+      "summary": "Turn a concept into a realistic list of assets, shots, and review gates.",
+      "body": "## Brief\n\nPlan a video for [BRIEF] with [HOURS] available and access to [TOOLS]. Treat every new character, location, and speaking role as a production cost.\n\n## Deliverables\n\n- List the minimum viable shots and the assets they reuse.\n- Estimate effort in ranges and name the biggest uncertainty.\n- Define a cheap early review and a simpler fallback scope.\n- Separate must-haves from optional polish.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "quiet-room",
+      "title": "Quiet Room Sound Map",
+      "category": "Sound",
+      "summary": "Map practical sound layers for a small interior scene.",
+      "body": "## Brief\n\nCreate a sound plan for [SCENE] in [ROOM] with no music. Make changes in attention clear using common sounds that can be recorded or recreated.\n\n## Deliverables\n\n- Choose an air tone, a foreground detail, and a background event.\n- Place each layer on a short timeline and name its relative level.\n- Reserve one beat with only room tone.\n- Give a check for dialogue clarity on a phone speaker.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "continuity-ledger",
+      "title": "Continuity Ledger",
+      "category": "Production",
+      "summary": "Specify reusable details before generating additional angles.",
+      "body": "## Brief\n\nTurn [SCENE DESCRIPTION] into a continuity ledger before I generate multiple camera angles. Include only traits that affect visible continuity.\n\n## Deliverables\n\n- List character anchors, prop orientation, light direction, entrances, and exits.\n- Define a reference frame and how every new angle should relate to it.\n- Call out attributes that may vary safely.\n- Give a rejection checklist for each generated frame.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "vertical-blocking",
+      "title": "Vertical Blocking Drill",
+      "category": "Direction",
+      "summary": "Place subjects and captions inside a vertical frame without losing the action.",
+      "body": "## Brief\n\nBlock [ACTION] for a 9:16 scene with [NUMBER] subjects. Assume captions occupy the lower portion and the viewer is watching on a small screen.\n\n## Deliverables\n\n- Mark entry, focal position, and exit for each subject.\n- Pick one move that works without cropping faces.\n- State where readable captions can sit and how to check the final export.\n- Explain how a two-shot alternative would change staging.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "intercut-a-deadline",
+      "title": "Intercut a Deadline",
+      "category": "Story",
+      "summary": "Build urgency by alternating a task with a visible time cue.",
+      "body": "## Brief\n\nWrite a seven-beat intercut for [TASK] and a visible deadline shown by [CUE]. Avoid explanatory narration.\n\n## Deliverables\n\n- Alternate task and cue shots, increasing the time pressure through action.\n- Use a specific visual clue to show what failure would cost.\n- Indicate the first frame where the outcome becomes clear.\n- Provide a shorter five-beat edit.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "trim-for-comprehension",
+      "title": "Trim for Comprehension",
+      "category": "Editing",
+      "summary": "Remove repeated information from a narrated edit while preserving context.",
+      "body": "## Brief\n\nReview this timecoded transcript and shot list: [PASTE MATERIAL]. Target [DURATION] while preserving the cause, result, and key terms.\n\n## Deliverables\n\n- Mark cuts by timestamp and explain what the viewer can infer from nearby shots.\n- Flag any jump that needs a connecting image or an audio bridge.\n- Return a revised sequence and expected runtime.\n- Identify one line or shot that must remain.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    },
+    {
+      "slug": "foley-motifs",
+      "title": "Foley Motifs",
+      "category": "Sound",
+      "summary": "Let one recurring sound connect three scenes without repeating the same mix.",
+      "body": "## Brief\n\nDesign three versions of [SOUND] for [SCENES]. Each version should preserve a recognizable texture while changing the emotional distance.\n\n## Deliverables\n\n- Describe material, microphone distance, timing, and levels for each version.\n- Give a common household recording method or a licensed sound-search phrase.\n- Specify where to cut, fade, or bridge each sound.\n- End with checks for clipping and speech intelligibility.\n\n## Review\n\nFlag any choice that depends on missing information. Use a short table if it makes the plan easier to check."
+    }
+  ],
+  "skills": [
+    {
+      "slug": "shot-continuity-check",
+      "title": "Shot Continuity Check",
+      "category": "Production",
+      "summary": "Compare storyboard frames against a scene ledger and propose the smallest repair.",
+      "body": "# Shot Continuity Check\n\n## Use when\n\nYou have at least two descriptions or images of the same scene and need to decide which frames belong together.\n\n## Inputs\n\nScene goal, intended shot order, a reference frame or a written continuity ledger, and frame descriptions or images. Ask for the reference if it is missing.\n\n## Procedure\n\n1. Extract stable anchors such as wardrobe, prop hand, shadow direction and movement across the frame.\n2. Compare each shot against those anchors. Mark each check as consistent, mismatch or uncertain.\n3. Sort mismatches by whether the viewer could misread the action.\n4. Suggest the smallest specific repair and keep alternate fixes separate.\n\n## Output\n\nReturn a shot-by-shot table, a short repair list, and one item for a human reviewer to verify.\n\n## Practice input\n\nA cook holds a copper spoon in her right hand beside a gray bowl. A cut-in shows the spoon in her left hand and a white bowl. The window light changes from camera left to overhead.\n\n## Review checklist\n\n- Each reported mismatch names a shot and an anchor.\n- Uncertain observations stay uncertain.\n- Each repair preserves the scene goal."
+    },
+    {
+      "slug": "rhythm-pass",
+      "title": "Dialogue Rhythm Pass",
+      "category": "Editing",
+      "summary": "Draft a first edit from a timecoded voice track and a shortlist of shots.",
+      "body": "# Dialogue Rhythm Pass\n\n## Use when\n\nA recorded voice track has a transcript and you are planning the first timing pass of a short video.\n\n## Inputs\n\nTimecoded transcript, target runtime, stills or shot names, and any required disclosure lines.\n\n## Procedure\n\n1. Divide the transcript at changes in meaning. Keep quoted words and their timecodes intact.\n2. Assign one image to each essential beat. Explain where the image needs to change.\n3. Look for repeated setup and gaps in logic. Suggest a cut, hold, or audio bridge for each flagged boundary.\n4. Check that the named shots cover every retained line and that the cuts fit the target runtime.\n\n## Output\n\nReturn time in, time out, dialogue cue, shot and edit note. End with a short playback checklist.\n\n## Practice input\n\n0–3 seconds: The pulley sounds smooth. 3–7: But the cable is rubbing the frame. 7–11: A spacer makes room. 11–14: Now the cable runs straight. Available shots are wide rig, cable close-up, spacer install and after-test. Target 14 seconds.\n\n## Review checklist\n\n- Time ranges stay in order and avoid gaps.\n- The proposed images clarify what the voice says.\n- Required words and disclosures remain intact."
+    }
+  ]
+}

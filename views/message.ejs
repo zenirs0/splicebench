@@ -1,0 +1,1 @@
+<section class="narrow"><h1><%= title %></h1><% if(message){ %><p><%= message %></p><% } %><a class="button" href="<%= typeof login!=='undefined' && login?'/login':'/prompts' %>"><%= typeof login!=='undefined' && login?'Sign in':'Browse prompts' %></a></section>

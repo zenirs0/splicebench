@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: splicebench
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: splicebench
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U splicebench -d splicebench"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.28
+    ports:
+      - "127.0.0.1:8025:8025"
+  web:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      APP_URL: http://127.0.0.1:3000
+      DATABASE_URL: postgres://splicebench:local-demo-only@postgres:5432/splicebench
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: Splicebench <studio@example.test>
+    command: ["sh", "-ec", "export CSRF_SECRET=$$(node -e 'process.stdout.write(require(\"node:crypto\").randomBytes(48).toString(\"base64url\"))'); node dist/cli.js migrate; node dist/cli.js seed; exec node dist/server.js"]
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  db:

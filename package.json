@@ -1,0 +1,43 @@
+{
+  "name": "splicebench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc && tailwindcss -i ./styles/app.css -o ./public/app.css --minify",
+    "start": "node dist/server.js",
+    "migrate": "node dist/cli.js migrate",
+    "seed": "node dist/cli.js seed",
+    "admin": "node dist/cli.js admin",
+    "lint": "tsc --noEmit && prettier --check src views content styles tests public/client.js",
+    "format": "prettier --write src views content styles tests public/client.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "fflate": "^0.8.2",
+    "helmet": "^8.1.0",
+    "marked": "^17.0.0",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.16.3",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.15",
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.1",
+    "@types/nodemailer": "^7.0.4",
+    "@types/pg": "^8.16.0",
+    "@types/sanitize-html": "^2.16.0",
+    "prettier": "^3.7.4",
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.9.3"
+  }
+}

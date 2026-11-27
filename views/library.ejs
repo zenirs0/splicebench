@@ -1,0 +1,8 @@
+<section class="section"><h1><%= title %></h1>
+<p class="lede"><%= collection==='prompts'?'Production briefs you can copy and adapt for your next video.':'Download reusable Markdown workflows for your AI assistant.' %></p>
+<% if(collection==='prompts'){ %><form class="filters" action="/prompts">
+<div><label for="q">Search prompts</label><input id="q" name="q" type="search" value="<%= q %>" maxlength="120" placeholder="Try shot or edit"></div>
+<div><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>
+<% categories.forEach(category=>{ %><option <%= category===picked?'selected':'' %>><%= category %></option><% }); %></select></div>
+<button class="button primary">Search</button><% if(q || picked){ %><a class="inline" href="/prompts">Clear filters</a><% } %></form><% } %>
+<%- include('cards',{entries,collection}) %></section>

@@ -1,0 +1,10 @@
+<div class="cards">
+<% entries.forEach(entry=>{ %>
+  <article class="card">
+    <p class="label"><%= entry.category %></p>
+    <h3><a href="/<%= collection %>/<%= entry.slug %>"><%= entry.title %></a></h3>
+    <p><%= entry.summary %></p>
+  </article>
+<% }); %>
+</div>
+<% if (!entries.length) { %><p>No entries found.</p><% } %>

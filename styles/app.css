@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  color-scheme: light;
+  --bg: #f4f2eb;
+  --paper: #fffdf7;
+  --ink: #1d1a24;
+  --muted: #534d60;
+  --edge: #807789;
+  --accent: #46269b;
+  --lime: #d5f466;
+  --focus: #5533bc;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171521;
+  --paper: #211e2c;
+  --ink: #f9f6ee;
+  --muted: #c8c1d6;
+  --edge: #81778f;
+  --accent: #c9b6ff;
+  --focus: #e0c8ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #171521;
+    --paper: #211e2c;
+    --ink: #f9f6ee;
+    --muted: #c8c1d6;
+    --edge: #81778f;
+    --accent: #c9b6ff;
+    --focus: #e0c8ff;
+  }
+}
+body {
+  @apply min-h-screen;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+[hidden] {
+  display: none !important;
+}
+.shell {
+  @apply mx-auto w-full max-w-[1180px] px-5 sm:px-9;
+}
+.top {
+  border-bottom: 1px solid var(--edge);
+}
+.bar {
+  @apply flex min-h-[72px] flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3;
+}
+.brand {
+  @apply inline-flex items-center gap-2 font-black;
+  font-size: 1.28rem;
+  letter-spacing: -0.045em;
+}
+.mark {
+  @apply inline-grid h-8 w-8 place-items-center;
+  background: var(--lime);
+  color: #271a48;
+  border-radius: 4px;
+}
+nav,
+.actions,
+.section-head {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-3;
+}
+nav a,
+.nav-btn {
+  font-size: 0.925rem;
+  font-weight: 650;
+}
+nav a:hover,
+.nav-btn:hover,
+.inline:hover {
+  text-decoration: underline;
+}
+.theme {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.nav-btn {
+  min-height: 44px;
+  cursor: pointer;
+}
+.main {
+  min-height: 65vh;
+  padding-block: clamp(2rem, 5vw, 4.6rem);
+}
+.hero {
+  @apply grid items-center gap-8 md:grid-cols-[.91fr_1.09fr];
+}
+.hero h1 {
+  font-size: clamp(3.25rem, 8vw, 7rem);
+  line-height: 0.89;
+  letter-spacing: -0.087em;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.plate {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: #b5afa7;
+}
+.plate img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+  height: auto;
+  object-fit: cover;
+}
+.label {
+  color: var(--accent);
+  font-size: 0.815rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  margin-block: 0.35rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(2.3rem, 6vw, 4.25rem);
+}
+h2 {
+  font-size: clamp(1.35rem, 4vw, 2.15rem);
+}
+h3 {
+  font-size: 1.3rem;
+}
+p {
+  margin-block: 0.55rem 1rem;
+}
+.lede {
+  color: var(--muted);
+  font-size: 1.16rem;
+  max-width: 42rem;
+}
+.button {
+  @apply inline-flex min-h-11 items-center justify-center text-center font-bold;
+  border: 1px solid var(--edge);
+  padding: 0.52rem 0.85rem;
+  border-radius: 5px;
+  cursor: pointer;
+  background: var(--paper);
+}
+.button.primary {
+  background: var(--lime);
+  color: #201a2c;
+  border-color: #6b7a36;
+}
+.button:hover {
+  box-shadow: 0 0 0 1px currentColor inset;
+}
+.inline {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  font-weight: 650;
+}
+.section {
+  margin-top: 2.8rem;
+}
+.main > .section:first-child {
+  margin-top: 0;
+}
+.section-head {
+  justify-content: space-between;
+}
+.cards {
+  @apply mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+.card,
+.panel,
+.notice {
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+}
+.card h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 0.16em;
+}
+.card h3 a:hover {
+  text-decoration-color: currentColor;
+}
+.card p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+.brief-grid {
+  @apply grid gap-6 sm:grid-cols-2;
+  border-top: 1px solid var(--edge);
+  padding-top: 1.5rem;
+}
+.narrow {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.reading {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.panel {
+  margin-block: 1rem;
+}
+.notice {
+  border-left: 4px solid var(--accent);
+}
+.stack {
+  @apply grid gap-2;
+}
+.stack button {
+  justify-self: start;
+  margin-top: 0.7rem;
+}
+.filters {
+  @apply my-5 flex flex-wrap items-end gap-3;
+}
+.filters > div {
+  flex: 1 1 13rem;
+}
+label,
+legend {
+  font-weight: 700;
+}
+legend {
+  margin-bottom: 0.7rem;
+}
+input:not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--paper);
+  padding: 0.5rem 0.65rem;
+  color: var(--ink);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-weight: 500;
+}
+input[type="radio"],
+progress {
+  accent-color: var(--accent);
+}
+.progress {
+  display: block;
+  width: 100%;
+  min-height: 1.05rem;
+}
+.facts dt {
+  font-weight: 750;
+}
+.facts dd {
+  margin-bottom: 1rem;
+}
+.markdown {
+  overflow-wrap: anywhere;
+}
+.markdown h1,
+.markdown h2 {
+  font-size: 1.55rem;
+}
+.markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.markdown ul,
+.markdown ol,
+.editor-list {
+  padding-left: 1.35rem;
+}
+.markdown ul,
+.editor-list {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li,
+.editor-list li {
+  margin-block: 0.35rem;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+}
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown td,
+.markdown th {
+  padding: 0.35rem;
+  border: 1px solid var(--edge);
+}
+.guide {
+  list-style: none;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.bottom {
+  @apply flex flex-wrap gap-x-5 gap-y-2 py-5;
+  color: var(--muted);
+  border-top: 1px solid var(--edge);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  left: 1rem;
+}
+.skip:focus {
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.65rem;
+  z-index: 10;
+}

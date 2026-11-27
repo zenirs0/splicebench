@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a reproducible problem in Splicebench.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the route and what you clicked. Keep credentials and verification links out of the report.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS, and Splicebench version

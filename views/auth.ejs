@@ -1,0 +1,13 @@
+<section class="narrow">
+<h1><%= title %></h1>
+<% if (mode==='signup') { %><p>Save your setup and academy progress. The library is free to browse.</p><% } %>
+<% if (mode==='resend') { %><p>Enter your signup email and password to request another link.</p><% } %>
+<form class="stack panel" method="post" action="/<%= mode %>">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label for="email">Email address</label><input id="email" type="email" name="email" maxlength="254" autocomplete="email" value="<%= typeof email === 'string' ? email : '' %>" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="<%= mode==='signup'?'new-password':'current-password' %>" <%= mode==='signup'?'minlength=12 aria-describedby=password-hint':'' %> required>
+<% if (mode==='signup') { %><small id="password-hint">Use at least 12 characters and at most 72 UTF-8 bytes.</small><% } %>
+<button class="button primary"><%= mode==='signup'?'Create account':mode==='login'?'Sign in':'Send verification link' %></button>
+</form>
+<p class="actions"><% if (mode==='login') { %><a class="inline" href="/signup">Create an account</a><a class="inline" href="/resend">Resend verification</a><% } else { %><a class="inline" href="/login">Sign in</a><% } %></p>
+</section>
